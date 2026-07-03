@@ -6,6 +6,7 @@ import { AppService } from './app.service';
 
 import { SystemModule } from './modules/system/system.module';
 import { HealthModule } from './modules/health/health.module';
+import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
   imports: [
@@ -16,6 +17,8 @@ import { HealthModule } from './modules/health/health.module';
     SystemModule,
 
     HealthModule,
+
+    PrismaModule,
   ],
 
   controllers: [AppController],

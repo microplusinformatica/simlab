@@ -6,7 +6,7 @@ export class HealthController {
   constructor(private readonly healthService: HealthService) {}
 
   @Get()
-  getStatus() {
-    return this.healthService.getStatus();
+  async getStatus() {
+    return await this.healthService.getStatus();
   }
 }

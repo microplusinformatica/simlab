@@ -1,12 +1,24 @@
 import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../../prisma/prisma.service';
 
 @Injectable()
 export class HealthService {
-  getStatus() {
+  constructor(private readonly prisma: PrismaService) {}
+
+  async getStatus() {
+    let database = false;
+
+    try {
+      await this.prisma.$queryRaw`SELECT 1`;
+      database = true;
+    } catch {
+      database = false;
+    }
+
     return {
       status: 'Online',
       api: true,
-      database: false,
+      database,
       simcore: false,
       yume: false,
       versao: '0.0.3',
