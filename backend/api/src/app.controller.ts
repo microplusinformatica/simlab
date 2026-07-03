@@ -9,22 +9,4 @@ export class AppController {
   getServerInfo() {
     return this.appService.getServerInfo();
   }
-
-  @Get('health')
-  health() {
-    return {
-      status: 'ok',
-      server: 'SIMLAB',
-      uptime: process.uptime(),
-      timestamp: new Date(),
-    };
-  }
-
-  @Get('version')
-  version() {
-    return {
-      version: '0.0.2',
-      engine: 'SimCore',
-    };
-  }
 }
